@@ -2,127 +2,226 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Parts Guys: the shop app for salvage car rebuilders</title>
-  <meta name="description" content="Parts Guys runs a salvage rebuild shop from your iPhone: VIN in, AI parts list, buy links and tracking, invoices filed per car, work orders, and cost and profit per car.">
-  <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <meta name="description" content="Parts Guys runs a salvage rebuild shop from your iPhone: scan the VIN, get an AI parts list, buy the right parts, track every order, and see the real profit of every car.">
+  <link rel="canonical" href="https://partsguys.astralworks.app/">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parts Guys">
+  <meta property="og:url" content="https://partsguys.astralworks.app/">
+  <meta property="og:title" content="Parts Guys: the shop app for salvage car rebuilders">
+  <meta property="og:description" content="The parts you need. The profit you keep. Built for dealers who rebuild salvage cars from Copart and IAAI.">
+  <meta property="og:image" content="https://partsguys.astralworks.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Parts Guys app on an iPhone, showing the Garage screen.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Parts Guys: the shop app for salvage car rebuilders">
+  <meta name="twitter:description" content="The parts you need. The profit you keep. Built for dealers who rebuild salvage cars from Copart and IAAI.">
+  <meta name="twitter:image" content="https://partsguys.astralworks.app/assets/og.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preload" as="image" type="image/webp" href="assets/phones/straight-1.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/phones/tilt-left.webp">
+  <link rel="preload" as="image" type="image/webp" href="assets/phones/tilt-right.webp">
+  <link rel="preload" as="image" type="image/webp" href="assets/phones/straight-2.webp">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="strings.js" defer></script>
+  <script src="main.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg" aria-hidden="true"></div>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="wordmark" href="index.html" aria-label="Parts Guys, home">Parts Guys</a>
-      <a class="header-link" href="#plans">Plans</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="wordmark" href="./">Parts Guys</a>
+      <div class="top-right">
+        <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.label">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+          <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+        </div>
+        <div class="badge badge-sm" data-badge>
+          <img class="badge-img" src="assets/badges/app-store-en.svg" alt="Download on the App Store" data-i18n-alt="badge.alt" height="40">
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <div class="wrap">
-      <div class="hero">
-        <h1><span>The parts you need.</span> <span>The profit you keep.</span></h1>
-        <p class="lede">The iPhone app that runs a salvage rebuild shop: every car, every part, every receipt and every worker in one place.</p>
-        <div class="store-badge" role="note" aria-label="Parts Guys on the App Store: coming soon">
-          <div>
-            <span class="small">Download on the</span>
-            <span class="big">App Store</span>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="stage">
+        <div class="bigword-box" aria-hidden="true">
+          <p class="bigword" data-depth="-6"><span>PARTS</span> <span>GUYS</span></p>
+        </div>
+        <div class="fan">
+          <div class="phone side left" data-depth="16">
+            <div class="enter"><div class="float">
+              <picture>
+                <source srcset="assets/phones/tilt-left.webp" type="image/webp">
+                <img src="assets/phones/tilt-left.png" alt="" width="484" height="1000" decoding="async">
+              </picture>
+            </div></div>
           </div>
-          <span class="pill">Coming soon</span>
+          <div class="phone side right" data-depth="20">
+            <div class="enter"><div class="float">
+              <picture>
+                <source srcset="assets/phones/tilt-right.webp" type="image/webp">
+                <img src="assets/phones/tilt-right.png" alt="" width="493" height="1000" decoding="async">
+              </picture>
+            </div></div>
+          </div>
+          <div class="phone center" data-depth="6">
+            <div class="enter">
+              <div class="float">
+                <picture class="shot1">
+                  <source srcset="assets/phones/straight-1.webp" type="image/webp">
+                  <img src="assets/phones/straight-1.png" alt="The Garage screen in Parts Guys: search by car, VIN or lot, and a car card with its specs and a Scan button." data-i18n-alt="alt.garage" width="468" height="1000" fetchpriority="high">
+                </picture>
+                <picture class="shot2">
+                  <source srcset="assets/phones/straight-2.webp" type="image/webp">
+                  <img src="assets/phones/straight-2.png" alt="" width="464" height="1000" decoding="async">
+                </picture>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <section aria-labelledby="what">
-      <div class="wrap">
-        <h2 id="what">What it does</h2>
-        <ul class="grid">
-          <li class="card feature">
-            <h3>VIN in</h3>
-            <p>Scan or type the VIN. Year, make, model and open recalls fill in for you.</p>
-          </li>
-          <li class="card feature">
-            <h3>AI parts list</h3>
-            <p>Snap the damage. Get a list of the parts the car likely needs, ready to check and edit.</p>
-          </li>
-          <li class="card feature">
-            <h3>Buy links and tracking</h3>
-            <p>One tap to eBay, Amazon and other parts sites. Follow every order from ordered to installed.</p>
-          </li>
-          <li class="card feature">
-            <h3>Invoices filed per car</h3>
-            <p>Photograph a receipt and file it on its car. The amounts are read for you and added to the car's cost.</p>
-          </li>
-          <li class="card feature">
-            <h3>Team work orders</h3>
-            <p>Hand out jobs, see what's done, and answer questions without chasing anyone.</p>
-          </li>
-          <li class="card feature">
-            <h3>Cost and profit per car</h3>
-            <p>Auction price, parts, fees and sale price add up on their own, so you know what each car really made.</p>
-          </li>
-        </ul>
+      <div class="wrap hero-copy">
+        <h1 class="hl hl-xl" id="hero-title">
+          <span class="l1" data-i18n="slogan.l1">The parts you need.</span>
+          <span class="l2" data-i18n="slogan.l2">The profit you keep.</span>
+        </h1>
+        <p class="lede" data-i18n="hero.sub">Built for dealers who rebuild salvage cars from Copart and IAAI.</p>
+        <div class="badge badge-lg" data-badge>
+          <img class="badge-img" src="assets/badges/app-store-en.svg" alt="Download on the App Store" data-i18n-alt="badge.alt" height="56">
+          <p class="soon" data-i18n="badge.soon">Coming soon to the App Store</p>
+        </div>
       </div>
     </section>
 
-    <section aria-labelledby="who">
+    <section class="steps" aria-labelledby="how-title">
       <div class="wrap">
-        <h2 id="who">Who it's for</h2>
-        <p class="lede-plain">Dealers who buy salvage cars at Copart and IAAI, rebuild them and sell them. Built with a working rebuild shop in South Carolina, for owners who want to stop running the business from notebooks, texts and shoeboxes of receipts.</p>
+        <h2 class="vh" id="how-title" data-i18n="how.title">How it works</h2>
+
+        <article class="step phone-left reveal">
+          <div class="step-text">
+            <h3 class="hl hl-lg"><span class="l1" data-i18n="s1.l1">Scan</span> <span class="l2" data-i18n="s1.l2">any VIN</span></h3>
+            <p data-i18n="s1.text">Type or scan the VIN. AI builds the list of parts the car needs, from the photos of the damage.</p>
+          </div>
+          <figure class="step-phone">
+            <picture>
+              <source srcset="assets/phones/tilt-left.webp" type="image/webp">
+              <img src="assets/phones/tilt-left.png" alt="A car in Parts Guys: a 2019 Toyota Prius with its VIN, its parts and the status of each one." data-i18n-alt="alt.car" width="484" height="1000" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="step reveal">
+          <div class="step-text">
+            <h3 class="hl hl-lg"><span class="l1" data-i18n="s2.l1">Find</span> <span class="l2" data-i18n="s2.l2">every part</span></h3>
+            <p data-i18n="s2.text">Buy links matched to the exact car, so you order the right part the first time.</p>
+          </div>
+          <figure class="step-phone">
+            <picture>
+              <source srcset="assets/phones/straight-1.webp" type="image/webp">
+              <img src="assets/phones/straight-1.png" alt="The Garage screen in Parts Guys: search by car, VIN or lot, and a car card with its specs and a Scan button." data-i18n-alt="alt.garage" width="468" height="1000" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="step phone-left reveal">
+          <div class="step-text">
+            <h3 class="hl hl-lg"><span class="l1" data-i18n="s3.l1">Track</span> <span class="l2" data-i18n="s3.l2">every order</span></h3>
+            <p data-i18n="s3.text">Add a tracking number and see where every part is: ordered, shipped, delivered, installed.</p>
+            <div class="soon-box">
+              <span class="tag" data-i18n="s3.tag">Coming soon</span>
+              <p data-i18n="s3.soon">eBay sync. Connect your eBay account and your orders show up on the right car, with tracking, by themselves.</p>
+            </div>
+          </div>
+          <figure class="step-phone">
+            <picture>
+              <source srcset="assets/phones/straight-2.webp" type="image/webp">
+              <img src="assets/phones/straight-2.png" alt="The Today screen in Parts Guys: parts arriving today with UPS tracking, and work orders due today." data-i18n-alt="alt.today" width="464" height="1000" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="step reveal">
+          <div class="step-text">
+            <h3 class="hl hl-lg"><span class="l1" data-i18n="s4.l1">Run</span> <span class="l2" data-i18n="s4.l2">the shop</span></h3>
+            <p data-i18n="s4.text">Work orders for your team, invoices filed per car, and the real cost and profit of every car.</p>
+          </div>
+          <figure class="step-phone">
+            <picture>
+              <source srcset="assets/phones/tilt-right.webp" type="image/webp">
+              <img src="assets/phones/tilt-right.png" alt="The Work screen in Parts Guys: overdue jobs, jobs due today, questions from workers, and work orders by car." data-i18n-alt="alt.work" width="493" height="1000" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </article>
       </div>
     </section>
 
-    <section id="plans" aria-labelledby="plans-title">
+    <section class="pricing reveal" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <h2 id="plans-title">Plans</h2>
-        <ul class="grid">
-          <li class="card plan">
+        <h2 class="hl hl-lg" id="pricing-title">
+          <span class="l1" data-i18n="pricing.l1">14 days free.</span>
+          <span class="l2" data-i18n="pricing.l2">Then from $19/month.</span>
+        </h2>
+        <ul class="plans">
+          <li class="plan">
             <h3>Starter</h3>
-            <p class="price">$19 <small>/ month</small></p>
-            <ul>
-              <li>For the owner working alone</li>
-              <li>10 AI parts scans a month</li>
-            </ul>
+            <p class="price">$19<span data-i18n="plan.per">/month</span></p>
+            <p data-i18n="plan.starter">For the owner. 10 scans a month.</p>
           </li>
-          <li class="card plan featured">
+          <li class="plan">
             <h3>Pro</h3>
-            <p class="price">$39 <small>/ month</small></p>
-            <ul>
-              <li>Owner plus 2 workers</li>
-              <li>50 AI parts scans a month</li>
-              <li>Add more workers any time</li>
-            </ul>
+            <p class="price">$39<span data-i18n="plan.per">/month</span></p>
+            <p data-i18n="plan.pro">Owner + 2 workers. 50 scans a month.</p>
           </li>
-          <li class="card plan">
+          <li class="plan">
             <h3>Dealer</h3>
-            <p class="price">$129 <small>/ month</small></p>
-            <ul>
-              <li>Unlimited workers</li>
-              <li>200 AI parts scans a month</li>
-              <li>Max bid included</li>
-            </ul>
+            <p class="price">$129<span data-i18n="plan.per">/month</span></p>
+            <p data-i18n="plan.dealer">Unlimited workers. 200 scans. Max bid included.</p>
           </li>
         </ul>
-        <p class="note">Prices in US dollars, billed monthly through the App Store. Cancel any time in your App Store settings.</p>
+        <p class="fine" data-i18n="pricing.note">Subscriptions through the App Store. Cancel anytime in Settings.</p>
       </div>
     </section>
 
-    <section aria-labelledby="contact">
+    <section class="final reveal" aria-labelledby="final-title">
       <div class="wrap">
-        <h2 id="contact">Contact</h2>
-        <p class="lede-plain">Questions, a demo, or a shop that wants in early: <a href="mailto:hello@astralworks.app">hello@astralworks.app</a></p>
+        <h2 class="hl hl-lg" id="final-title">
+          <span class="l1" data-i18n="final.title">Try it free for 14 days</span>
+          <span class="l2"><span data-i18n="slogan.l1">The parts you need.</span> <span data-i18n="slogan.l2">The profit you keep.</span></span>
+        </h2>
+        <div class="final-cta">
+          <div class="badge badge-lg" data-badge>
+            <img class="badge-img" src="assets/badges/app-store-en.svg" alt="Download on the App Store" data-i18n-alt="badge.alt" height="56" loading="lazy">
+            <p class="soon" data-i18n="badge.soon">Coming soon to the App Store</p>
+          </div>
+          <div class="qr" hidden></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Site">
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <nav aria-label="Footer">
         <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="terms.html">Terms</a></li>
+          <li><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></li>
+          <li><a href="terms.html" data-i18n="footer.terms">Terms</a></li>
+          <li><a href="mailto:hello@astralworks.app">hello@astralworks.app</a></li>
         </ul>
       </nav>
       <p>© 2026 Astral Works</p>
