@@ -28,10 +28,12 @@ function setLang(lang, remember) {
   $$("[data-i18n]").forEach((el) => { el.textContent = S[el.dataset.i18n]; });
   $$("[data-i18n-alt]").forEach((el) => { el.alt = S[el.dataset.i18nAlt]; });
   $$("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", S[el.dataset.i18nAria]); });
-  $$(".badge-fallback").forEach((el) => { el.textContent = S["badge.alt"]; });
   $$(".badge-img").forEach((img) => {
     const src = badgeSrc(lang);
-    if (img.getAttribute("src") !== src) img.src = src;
+    if (img.getAttribute("src") === src) return;
+    const box = img.closest(".badge");
+    box.classList.remove("is-ok", "is-fallback");
+    img.src = src; // load or error decides again
   });
   $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   if (remember) {
@@ -52,34 +54,29 @@ function initLang() {
 
 /* App Store badge, smart banner, QR ----------------------------------------------------------------------------- */
 
-function badgeFallback(img) {
-  // Badge artwork not added yet: show plain text instead of a broken image.
-  if (img.nextElementSibling && img.nextElementSibling.classList.contains("badge-fallback")) return;
-  const span = document.createElement("span");
-  span.className = "badge-fallback";
-  span.textContent = img.alt;
-  img.hidden = true;
-  img.after(span);
+// Apple's badge shows only once its file has loaded; until then (or if it's missing) the plain pill shows.
+function watchBadge(box) {
+  const img = box.querySelector(".badge-img");
+  const settle = () => {
+    const ok = img.naturalWidth > 0;
+    box.classList.toggle("is-ok", ok);
+    box.classList.toggle("is-fallback", !ok);
+  };
+  img.addEventListener("load", settle);
+  img.addEventListener("error", settle);
+  if (img.complete) settle();
 }
 
 function initBadges() {
   $$("[data-badge]").forEach((box) => {
-    const img = box.querySelector(".badge-img");
-    img.addEventListener("error", () => badgeFallback(img));
-    img.addEventListener("load", () => {
-      img.hidden = false;
-      const fb = img.nextElementSibling;
-      if (fb && fb.classList.contains("badge-fallback")) fb.remove();
-    });
-    if (img.complete && img.naturalWidth === 0) badgeFallback(img);
-
+    watchBadge(box);
     if (APP_STORE_URL) {
+      const art = box.querySelector(".badge-art");
       const a = document.createElement("a");
       a.href = APP_STORE_URL;
-      img.before(a);
-      a.append(img);
-      const fb = box.querySelector(".badge-fallback");
-      if (fb) a.append(fb);
+      a.className = "badge-art";
+      a.append(...art.childNodes);
+      art.replaceWith(a);
       const soon = box.querySelector(".soon");
       if (soon) soon.remove();
     }
