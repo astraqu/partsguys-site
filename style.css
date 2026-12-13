@@ -171,6 +171,22 @@ a:hover {
   font-size: clamp(1.75rem, 6vw, 3rem);
 }
 
+/* RU / ES copy runs longer than English: whole words only, and a smaller headline size so it fits 2-3 lines on a phone. */
+:lang(ru) .hl,
+:lang(es) .hl {
+  hyphens: manual;
+}
+
+:lang(ru) .hl-xl,
+:lang(es) .hl-xl {
+  font-size: clamp(1.5rem, 6.4vw, 3.5rem);
+}
+
+:lang(ru) .hl-lg,
+:lang(es) .hl-lg {
+  font-size: clamp(1.5rem, 6.4vw, 2.625rem);
+}
+
 /* Top bar */
 
 .top {
@@ -652,6 +668,12 @@ a:hover {
   font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0;
+}
+
+/* "/month" sits right after the price; "в месяц" and "al mes" are words and need a space. */
+:lang(ru) .price span,
+:lang(es) .price span {
+  margin-left: 0.3em;
 }
 
 .plan p:last-child {
