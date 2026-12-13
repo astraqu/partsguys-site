@@ -14,10 +14,6 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 /* Language ------------------------------------------------------------------------------------------------------ */
 
-function badgeSrc(lang) {
-  return "assets/badges/app-store-" + lang + ".svg";
-}
-
 function setLang(lang, remember) {
   const S = window.STRINGS && window.STRINGS[lang];
   if (!S) return;
@@ -28,13 +24,6 @@ function setLang(lang, remember) {
   $$("[data-i18n]").forEach((el) => { el.textContent = S[el.dataset.i18n]; });
   $$("[data-i18n-alt]").forEach((el) => { el.alt = S[el.dataset.i18nAlt]; });
   $$("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", S[el.dataset.i18nAria]); });
-  $$(".badge-img").forEach((img) => {
-    const src = badgeSrc(lang);
-    if (img.getAttribute("src") === src) return;
-    const box = img.closest(".badge");
-    box.classList.remove("is-ok", "is-fallback");
-    img.src = src; // load or error decides again
-  });
   $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   if (remember) {
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* private mode */ }
@@ -54,7 +43,8 @@ function initLang() {
 
 /* App Store badge, smart banner, QR ----------------------------------------------------------------------------- */
 
-// Apple's badge shows only once its file has loaded; until then (or if it's missing) the plain pill shows.
+// One badge for every language: Apple's US/UK black artwork, never swapped. It shows only once its file has loaded;
+// until then (or if it's missing) the plain English pill shows.
 function watchBadge(box) {
   const img = box.querySelector(".badge-img");
   const settle = () => {

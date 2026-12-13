@@ -7,5 +7,5 @@ https://partsguys.astralworks.app. Plain HTML + CSS + a little vanilla JS, no bu
 - `main.js` language switch, App Store badge (`APP_STORE_URL` at the top), hero motion, scroll reveal
 - `privacy.html`, `terms.html` legal pages (English only)
 - `style.css` shared styles
-- `assets/phones/` phone screenshots (png + webp), `assets/badges/` Apple's App Store badges, `assets/og.jpg`, icons
+- `assets/phones/` phone screenshots (png + webp), `assets/badges/app-store.svg` Apple's black US/UK App Store badge (English on every language, unedited), `assets/og.jpg`, icons
 - `tools/check.js` non-visual checks: `node tools/check.js [app repo path]`

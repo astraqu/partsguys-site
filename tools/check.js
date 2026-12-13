@@ -48,7 +48,7 @@ for (const l of langs) {
 }
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const used = new Set([...index.matchAll(/data-i18n(?:-alt|-aria)?="([^"]+)"/g)].map((m) => m[1]));
-["meta.title", "meta.description", "badge.alt", "qr.alt"].forEach((k) => used.add(k));
+["meta.title", "meta.description", "qr.alt"].forEach((k) => used.add(k));
 const undef = [...used].filter((k) => !allKeys.has(k));
 ok(undef.length === 0, `index.html: all ${used.size} keys defined ${undef.join(", ")}`);
 const unused = [...allKeys].filter((k) => !used.has(k));
